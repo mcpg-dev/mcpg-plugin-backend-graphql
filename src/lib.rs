@@ -22,6 +22,7 @@ use async_trait::async_trait;
 use mcpg_plugin_backend_net_core::exec;
 use mcpg_plugin_backend_net_core::retry::{self, DownstreamHttpError};
 use mcpg_plugin_backend_net_core::runtime::{NetworkProfileRuntime, build_expr_context};
+use mcpg_plugin_backend_net_core::shown::shown_url;
 use mcpg_plugin_backend_net_core::types::{
     HttpBackendMethod, HttpCallMode, HttpRequestProfile, HttpResponseSummary, RetrySafetyContext,
 };
@@ -362,6 +363,7 @@ fn build_graphql_envelope(
     operation: &str,
     response: Result<&HttpResponseSummary, &str>,
 ) -> Value {
+    let url = shown_url(url);
     match response {
         Ok(summary) => {
             let response_json: Option<Value> = serde_json::from_str(&summary.body).ok();

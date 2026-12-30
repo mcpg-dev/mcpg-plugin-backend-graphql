@@ -101,7 +101,8 @@ call is a JSON POST — `accept` and `content-type`.
 `downstreamError` slot. That slot is populated for a non-200 status, for
 a transport failure, or for a 200 carrying a non-empty `errors` array;
 each error carries a stable `code`, `retryable`, `retryClass`,
-`backoffStrategy`, and `suggestedAction` so a caller can decide whether
+`backoffStrategy`, and `suggestedAction`. The `url` shows the scheme and host;
+its path and query values read `[redacted]`. With these fields a caller can decide whether
 a retry is safe.
 
 ## Connection pooling
